@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fonzy — Conecta Dançarinos e Produtores</title>
+  <meta name="theme-color" content="#0f172a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fonzy">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23e11d48'/><text x='50' y='68' font-family='sans-serif' font-size='55' font-weight='bold' fill='white' text-anchor='middle'>F</text></svg>">
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Fonzy - Dança & Castings","short_name":"Fonzy","start_url":".","display":"standalone","background_color":"#020617","theme_color":"#e11d48","icons":[{"src":"data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><rect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%23e11d48%27/><text x=%2750%27 y=%2768%27 font-family=%27sans-serif%27 font-size=%2755%27 font-weight=%27bold%27 fill=%27white%27 text-anchor=%27middle%27>F</text></svg>","sizes":"512x512","type":"image/svg+xml"}]}'>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #020617; color: #f1f5f9; min-height: 100vh; display: flex; flex-direction: column; }
+    header { background-color: #0f172a; border-bottom: 1px solid #1e293b; position: sticky; top: 0; z-index: 20; }
+    .container { max-width: 768px; width: 100%; margin: 0 auto; padding: 0 16px; }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(45deg, #e11d48, #f59e0b); display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 16px; }
+    .brand-name { font-weight: 700; font-size: 20px; letter-spacing: -0.02em; }
+    .role-switch { display: flex; background-color: #1e293b; padding: 4px; border-radius: 9999px; font-size: 12px; font-weight: 500; }
+    .role-btn { border: none; padding: 6px 12px; border-radius: 9999px; cursor: pointer; font-weight: 600; font-size: 12px; transition: 0.2s; }
+    .role-btn.active { background-color: #e11d48; color: #fff; }
+    .role-btn.inactive { background-color: transparent; color: #94a3b8; }
+    main { flex: 1; padding-top: 24px; padding-bottom: 96px; }
+    .section-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 4px; }
+    .subtitle { color: #94a3b8; font-size: 14px; }
+    .btn-primary { background-color: #e11d48; color: #fff; border: none; padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn-primary:hover { background-color: #f43f5e; }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 16px; }
+    .filter-btn { border: none; padding: 6px 14px; border-radius: 9999px; font-size: 12px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+    .filter-btn.active { background-color: #f1f5f9; color: #0f172a; }
+    .filter-btn.inactive { background-color: #1e293b; color: #cbd5e1; }
+    .card-list { display: flex; flex-direction: column; gap: 16px; }
+    .card { background-color: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 20px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+    .badge { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background-color: rgba(225, 29, 72, 0.12); color: #fb7185; border: 1px solid rgba(225, 29, 72, 0.25); }
+    .city { font-size: 12px; color: #94a3b8; }
+    .card-title { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .card-meta { font-size: 12px; color: #94a3b8; margin-bottom: 12px; }
+    .card-meta strong { color: #e2e8f0; }
+    .card-desc { font-size: 14px; color: #cbd5e1; line-height: 1.5; margin-bottom: 16px; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid #1e293b; }
+    .pay { font-size: 13px; font-weight: 600; color: #34d399; }
+    .btn-apply { background-color: #fff; color: #020617; border: none; padding: 8px 16px; border-radius: 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn-apply:disabled { background-color: #1e293b; color: #64748b; cursor: not-allowed; }
+    .form-card { background-color: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { font-size: 12px; font-weight: 500; color: #94a3b8; }
+    input, select, textarea { width: 100%; background-color: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 10px 14px; color: #f1f5f9; font-size: 14px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: #e11d48; }
+    .modal-backdrop { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal-box { background-color: #0f172a; border: 1px solid #1e293b; border-radius: 16px; max-width: 440px; width: 100%; padding: 24px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .close-btn { background: none; border: none; color: #94a3b8; font-size: 24px; cursor: pointer; }
+    nav { background-color: #0f172a; border-top: 1px solid #1e293b; position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; }
+    .nav-inner { max-width: 768px; margin: 0 auto; display: flex; justify-content: space-around; padding: 10px 0; }
+    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 500; cursor: pointer; color: #94a3b8; }
+    .nav-btn.active { color: #f43f5e; }
+    .hidden { display: none !important; }
+    .status-badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 6px; margin-bottom: 6px; }
+    .status-pending { background-color: rgba(245, 158, 11, 0.12); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .status-accepted { background-color: rgba(16, 185, 129, 0.12); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.25); }
+    .status-rejected { background-color: rgba(239, 68, 68, 0.12); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.25); }
+    .video-link { display: inline-block; font-size: 12px; color: #fb7185; text-decoration: none; margin-top: 8px; font-weight: 500; }
+    .action-btns { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-accept { background-color: #059669; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn-reject { background-color: #1e293b; color: #cbd5e1; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">F</div>
+        <span class="brand-name">Fonzy</span>
+      </div>
+      <div class="role-switch">
+        <button id="btnRoleDancer" onclick="switchRole('dancer')" class="role-btn active">Sou Dançarino</button>
+        <button id="btnRoleProducer" onclick="switchRole('producer')" class="role-btn inactive">Sou Produtor</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="viewAuditions">
+      <div class="section-header">
+        <div>
+          <h1>Audições Abertas</h1>
+          <p class="subtitle">Encontra o teu próximo palco ou talento na Fonzy.</p>
+        </div>
+        <button id="btnOpenModal" onclick="toggleModal(true)" class="btn-primary hidden">+ Publicar Casting</button>
+      </div>
+
+      <div class="filters">
+        <button onclick="filterStyle('Todos')" class="filter-btn active">Todos</button>
+        <button onclick="filterStyle('Contemporâneo')" class="filter-btn inactive">Contemporâneo</button>
+        <button onclick="filterStyle('Hip-Hop / Urbano')" class="filter-btn inactive">Hip-Hop / Urbano</button>
+        <button onclick="filterStyle('Clássico')" class="filter-btn inactive">Clássico</button>
+        <button onclick="filterStyle('Comercial')" class="filter-btn inactive">Comercial</button>
+      </div>
+
+      <div id="auditionsList" class="card-list"></div>
+    </section>
+
+    <section id="viewApplications" class="hidden">
+      <div style="margin-bottom: 24px;">
+        <h1 id="appsTitle">As Minhas Candidaturas</h1>
+        <p class="subtitle" id="appsSubtitle">Acompanha o estado dos teus envios.</p>
+      </div>
+      <div id="applicationsList" class="card-list"></div>
+    </section>
+
+    <section id="viewProfile" class="hidden">
+      <div style="margin-bottom: 24px;">
+        <h1>O Meu Perfil</h1>
+        <p class="subtitle">Estes dados são enviados automaticamente nas candidaturas.</p>
+      </div>
+      <form id="authForm" onsubmit="authenticate(event)" class="form-card">
+        <div class="form-group">
+          <label for="authEmail">Email</label>
+          <input type="email" id="authEmail" autocomplete="email" required>
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Palavra-passe (mínimo 6 caracteres)</label>
+          <input type="password" id="authPassword" minlength="6" autocomplete="current-password" required>
+        </div>
+        <button type="submit" value="signin" class="btn-primary">Entrar</button>
+        <button type="submit" value="signup" class="btn-reject">Criar conta</button>
+      </form>
+      <div id="profileArea" class="hidden">
+      <form onsubmit="saveProfile(event)" class="form-card">
+        <div class="form-group">
+          <label>Nome Artístico / Companhia</label>
+          <input type="text" id="profName" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Cidade</label>
+            <input type="text" id="profCity" required>
+          </div>
+          <div class="form-group">
+            <label>Estilo Principal</label>
+            <input type="text" id="profStyle" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Link de Showreel / Portefólio (YouTube, Vimeo ou Instagram)</label>
+          <input type="url" id="profVideo" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">Guardar Alterações</button>
+      </form>
+      <button type="button" onclick="signOut()" class="btn-reject" style="width: 100%; margin-top: 12px;">Terminar sessão</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="castingModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 style="font-size: 18px; font-weight: 700;">Novo Casting na Fonzy</h2>
+        <button onclick="toggleModal(false)" class="close-btn">&times;</button>
+      </div>
+      <form onsubmit="createAudition(event)" style="display: flex; flex-direction: column; gap: 12px;">
+        <div class="form-group">
+          <label>Título do Espetáculo</label>
+          <input type="text" id="newTitle" placeholder="Ex: Espetáculo de Verão - Corpos em Movimento" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Estilo</label>
+            <select id="newStyle">
+              <option>Contemporâneo</option>
+              <option>Hip-Hop / Urbano</option>
+              <option>Clássico</option>
+              <option>Comercial</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Cidade</label>
+            <input type="text" id="newCity" placeholder="Ex: Lisboa" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Data da Audição</label>
+            <input type="date" id="newDate" required>
+          </div>
+          <div class="form-group">
+            <label>Remuneração</label>
+            <input type="text" id="newPay" placeholder="Ex: 600€ / mês" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Descrição</label>
+          <textarea id="newDesc" rows="3" placeholder="Requisitos, datas de ensaio, etc." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 4px;">Publicar Audição</button>
+      </form>
+    </div>
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <button onclick="switchTab('auditions')" id="navAuditions" class="nav-btn active">
+        <span>🎭</span>
+        <span>Audições</span>
+      </button>
+      <button onclick="switchTab('applications')" id="navApplications" class="nav-btn">
+        <span>📋</span>
+        <span>Candidaturas</span>
+      </button>
+      <button onclick="switchTab('profile')" id="navProfile" class="nav-btn">
+        <span>👤</span>
+        <span>Perfil</span>
+      </button>
+    </div>
+  </nav>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    // 1) COLA AQUI os dados do teu projeto Supabase
+    const SUPABASE_URL = 'https://xjcnghabcysefmzkdffh.supabase.co';    // https://xxxx.supabase.co
+    const SUPABASE_KEY = 'sb_publishable_eQBMAO1TtoA6NtSFmCeWug_WMxAakvU';  // chave "publishable" ou "anon" (nunca a "secret"/"service_role")
+
+    const $ = (id) => document.getElementById(id);
+    const configured = SUPABASE_URL.startsWith('https://');
+    const api = configured ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+    let currentRole = 'dancer';
+    let currentFilter = 'Todos';
+    let user = null;
+    let profile = null;
+    let auditions = [];
+    let applications = [];
+
+    // Os textos escritos pelos utilizadores são sempre escapados antes de irem para o HTML
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    const safeUrl = (v) => /^https?:\/\//i.test(v ?? '') ? v : '#';
+    const empty = (t) => `<p style="color: #64748b; font-size: 14px;">${t}</p>`;
+    const fail = (error) => alert('Erro: ' + error.message);
+
+    async function loadData() {
+      if (!api) return;
+      const a = await api.from('auditions').select('*').order('created_at', { ascending: false });
+      if (a.error) return fail(a.error);
+      auditions = a.data;
+      applications = [];
+      if (user) {
+        const c = await api.from('applications').select('*, auditions(title, producer_id)').order('created_at', { ascending: false });
+        if (c.error) return fail(c.error);
+        applications = c.data;
+      }
+      renderAuditions();
+      renderApplications();
+    }
+
+    async function loadSession(session) {
+      user = session?.user ?? null;
+      profile = null;
+      if (user) {
+        const { data, error } = await api.from('profiles').select('*').eq('id', user.id).maybeSingle();
+        if (error) fail(error);
+        profile = data;
+      }
+      $('profName').value = profile?.name ?? '';
+      $('profCity').value = profile?.city ?? '';
+      $('profStyle').value = profile?.style ?? '';
+      $('profVideo').value = profile?.video_url ?? '';
+      $('authForm').classList.toggle('hidden', !!user);
+      $('profileArea').classList.toggle('hidden', !user);
+      if (!user) toggleModal(false);
+      await loadData();
+    }
+
+    // Exige sessão iniciada e perfil guardado
+    function ready() {
+      if (!user) { alert('Entra ou cria uma conta primeiro.'); switchTab('profile'); return false; }
+      if (!profile) { alert('Preenche e guarda o teu perfil primeiro.'); switchTab('profile'); return false; }
+      return true;
+    }
+
+    function switchRole(role) {
+      currentRole = role;
+      const dancer = role === 'dancer';
+      $('btnRoleDancer').className = 'role-btn ' + (dancer ? 'active' : 'inactive');
+      $('btnRoleProducer').className = 'role-btn ' + (dancer ? 'inactive' : 'active');
+      $('btnOpenModal').classList.toggle('hidden', dancer);
+      $('appsTitle').innerText = dancer ? 'As Minhas Candidaturas' : 'Candidatos Recebidos';
+      $('appsSubtitle').innerText = dancer ? 'Acompanha o estado dos teus envios.' : 'Avalia portefólios e seleciona bailarinos.';
+      renderAuditions();
+      renderApplications();
+    }
+
+    function switchTab(tab) {
+      ['auditions', 'applications', 'profile'].forEach(t => {
+        const name = t.charAt(0).toUpperCase() + t.slice(1);
+        $('view' + name).classList.toggle('hidden', t !== tab);
+        $('nav' + name).className = 'nav-btn' + (t === tab ? ' active' : '');
+      });
+      if (tab !== 'profile') loadData();
+    }
+
+    function filterStyle(style) {
+      currentFilter = style;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn ' + (btn.textContent.trim() === style ? 'active' : 'inactive');
+      });
+      renderAuditions();
+    }
+
+    function renderAuditions() {
+      const list = currentFilter === 'Todos' ? auditions : auditions.filter(a => a.style === currentFilter);
+      $('auditionsList').innerHTML = list.map(a => {
+        const applied = applications.some(x => x.audition_id === a.id && x.dancer_id === user?.id);
+        const action = currentRole === 'producer'
+          ? `<span style="font-size: 12px; color: #64748b;">Modo Produtor</span>`
+          : a.producer_id === user?.id
+            ? `<span style="font-size: 12px; color: #64748b;">O teu casting</span>`
+            : `<button onclick="applyToAudition(${Number(a.id)})" ${applied ? 'disabled' : ''} class="btn-apply">${applied ? '✓ Candidatura Enviada' : 'Candidatar-me'}</button>`;
+        return `
+          <div class="card">
+            <div class="card-top">
+              <span class="badge">${esc(a.style)}</span>
+              <span class="city">📍 ${esc(a.city)}</span>
+            </div>
+            <h2 class="card-title">${esc(a.title)}</h2>
+            <p class="card-meta">Por <strong>${esc(a.producer_name)}</strong> • Audição: ${esc(a.audition_date)}</p>
+            <p class="card-desc">${esc(a.description)}</p>
+            <div class="card-footer">
+              <span class="pay">💶 ${esc(a.pay)}</span>
+              ${action}
+            </div>
+          </div>`;
+      }).join('') || empty('Ainda não há audições nesta categoria.');
+    }
+
+    function renderApplications() {
+      const container = $('applicationsList');
+      if (!user) { container.innerHTML = empty('Entra na tua conta (separador Perfil) para veres as candidaturas.'); return; }
+      const producer = currentRole === 'producer';
+      const list = applications.filter(x => producer ? x.auditions?.producer_id === user.id : x.dancer_id === user.id);
+      container.innerHTML = list.map(x => {
+        const cls = x.status === 'Selecionado' ? 'status-accepted' : x.status === 'Recusado' ? 'status-rejected' : 'status-pending';
+        return `
+          <div class="card">
+            <span class="status-badge ${cls}">${esc(x.status)}</span>
+            <h3 class="card-title" style="font-size: 16px;">${esc(x.auditions?.title)}</h3>
+            <p class="card-meta" style="margin-bottom: 4px;">Candidato: <strong>${esc(x.dancer_name)}</strong> (${esc(x.dancer_city)})</p>
+            <a href="${esc(safeUrl(x.video_url))}" target="_blank" rel="noopener noreferrer" class="video-link">▶ Ver Showreel / Vídeo</a>
+            ${producer ? `
+              <div class="action-btns">
+                <button onclick="updateStatus(${Number(x.id)}, 'Selecionado')" class="btn-accept">Selecionar</button>
+                <button onclick="updateStatus(${Number(x.id)}, 'Recusado')" class="btn-reject">Recusar</button>
+              </div>` : ''}
+          </div>`;
+      }).join('') || empty('Ainda não existem candidaturas registadas.');
+    }
+
+    async function applyToAudition(auditionId) {
+      if (!ready()) return;
+      const { error } = await api.from('applications').insert({
+        audition_id: auditionId,
+        dancer_name: profile.name,
+        dancer_city: profile.city,
+        video_url: profile.video_url
+      });
+      if (error) return fail(error);
+      await loadData();
+      alert('Candidatura enviada com sucesso! O teu perfil e link de vídeo foram partilhados.');
+    }
+
+    async function updateStatus(id, status) {
+      const { error } = await api.from('applications').update({ status }).eq('id', id);
+      if (error) return fail(error);
+      await loadData();
+    }
+
+    function toggleModal(show) {
+      if (show && !ready()) return;
+      $('castingModal').classList.toggle('open', show);
+    }
+
+    async function createAudition(e) {
+      e.preventDefault();
+      if (!ready()) return;
+      const form = e.target;
+      const button = form.querySelector('[type="submit"]');
+      button.disabled = true;
+      const { error } = await api.from('auditions').insert({
+        producer_name: profile.name,
+        title: $('newTitle').value,
+        style: $('newStyle').value,
+        city: $('newCity').value,
+        audition_date: $('newDate').value,
+        pay: $('newPay').value,
+        description: $('newDesc').value
+      });
+      button.disabled = false;
+      if (error) return fail(error);
+      form.reset();
+      toggleModal(false);
+      await loadData();
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+      if (!user) return;
+      const { data, error } = await api.from('profiles').upsert({
+        id: user.id,
+        name: $('profName').value,
+        city: $('profCity').value,
+        style: $('profStyle').value,
+        video_url: $('profVideo').value
+      }).select().single();
+      if (error) return fail(error);
+      profile = data;
+      alert('Perfil atualizado com sucesso!');
+    }
+
+    async function authenticate(e) {
+      e.preventDefault();
+      if (!api) return alert('Falta colar o URL e a chave do Supabase no ficheiro.');
+      const credentials = { email: $('authEmail').value, password: $('authPassword').value };
+      const signup = e.submitter?.value === 'signup';
+      const { data, error } = signup
+        ? await api.auth.signUp({ ...credentials, options: { emailRedirectTo: location.origin + location.pathname } })
+        : await api.auth.signInWithPassword(credentials);
+      if (error) return fail(error);
+      $('authPassword').value = '';
+      if (signup && !data.session) alert('Verifica o teu email para confirmares a conta.');
+    }
+
+    async function signOut() {
+      const { error } = await api.auth.signOut();
+      if (error) fail(error);
+    }
+
+    // Os onclick/onsubmit do HTML precisam destas funções no window
+    Object.assign(window, { switchRole, switchTab, filterStyle, applyToAudition, updateStatus, toggleModal, createAudition, saveProfile, authenticate, signOut });
+
+    renderAuditions();
+    renderApplications();
+    if (api) {
+      let lastUser;
+      api.auth.onAuthStateChange((_event, session) => {
+        const id = session?.user?.id ?? null;
+        if (id === lastUser) return;
+        lastUser = id;
+        setTimeout(() => loadSession(session), 0);
+      });
+    } else {
+      $('auditionsList').innerHTML = empty('Falta configurar o Supabase neste ficheiro.');
+    }
+  </script>
+</body>
+</html>
